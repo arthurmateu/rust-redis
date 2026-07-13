@@ -5,8 +5,8 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 
 ### Challenges
 <details><summary>Basics</summary>
-- [ ] Bind to a port
-- [ ] Respond to a PING
+- [X] Bind to a port
+- [X] Respond to a PING
 - [ ] Respond to multiple PINGs
 - [ ] Handle concurrent clients
 - [ ] Implement the ECHO command
