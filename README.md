@@ -8,7 +8,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [X] Bind to a port
 - [X] Respond to a PING
 - [X] Respond to multiple PINGs
-- [ ] Handle concurrent clients
+- [X] Handle concurrent clients
 - [ ] Implement the ECHO command
 - [ ] Implement the SET & GET commands
 - [ ] Expiry

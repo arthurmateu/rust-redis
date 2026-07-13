@@ -1,6 +1,7 @@
 use std::{
     io::{Read, Write},
     net::TcpListener,
+    thread,
 };
 
 fn main() {
@@ -8,12 +9,16 @@ fn main() {
 
     for stream in listener.incoming() {
         match stream {
-            Ok(mut stream) => loop {
-                let mut buffer = [0; 512];
-                if let Ok(_read) = stream.read(&mut buffer) {
-                    stream.write_all(b"+PONG\r\n").unwrap();
-                }
-            },
+            Ok(mut stream) => {
+                thread::spawn(move || {
+                    let mut buffer = [0; 512];
+                    loop {
+                        if let Ok(_read) = stream.read(&mut buffer) {
+                            stream.write_all(b"+PONG\r\n").unwrap();
+                        }
+                    }
+                });
+            }
             Err(e) => {
                 println!("error: {}", e);
             }
