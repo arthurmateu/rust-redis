@@ -1,34 +1,144 @@
-[![progress-banner](https://backend.codecrafters.io/progress/redis/71437a9c-3fed-4c98-a9ab-5c22fe8a870d)](https://app.codecrafters.io/users/alpaca-253?r=2qF)
+# Rust DNS Server
+DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io/courses/redis/overview)
 
-This is a starting point for Rust solutions to the
-["Build Your Own Redis" Challenge](https://codecrafters.io/challenges/redis).
+## To do
 
-In this challenge, you'll build a toy Redis clone that's capable of handling
-basic commands like `PING`, `SET` and `GET`. Along the way we'll learn about
-event loops, the Redis protocol and more.
-
-**Note**: If you're viewing this repo on GitHub, head over to
-[codecrafters.io](https://codecrafters.io) to try the challenge.
-
-# Passing the first stage
-
-The entry point for your Redis implementation is in `src/main.rs`. Study and
-uncomment the relevant code, then run the command below to execute the tests on
-our servers:
-
-```sh
-codecrafters submit
-```
-
-That's all!
-
-# Stage 2 & beyond
-
-Note: This section is for stages 2 and beyond.
-
-1. Ensure you have `cargo (1.96)` installed locally
-1. Run `./your_program.sh` to run your Redis server, which is implemented in
-   `src/main.rs`. This command compiles your Rust project, so it might be slow
-   the first time you run it. Subsequent runs will be fast.
-1. Run `codecrafters submit` to submit your solution to CodeCrafters. Test
-   output will be streamed to your terminal.
+### Challenges
+<details><summary>Basics</summary>
+- [ ] Bind to a port
+- [ ] Respond to a PING
+- [ ] Respond to multiple PINGs
+- [ ] Handle concurrent clients
+- [ ] Implement the ECHO command
+- [ ] Implement the SET & GET commands
+- [ ] Expiry
+</details>
+<details><summary>Lists</summary>
+- [ ] Create a list
+- [ ] Append an element
+- [ ] Append multiple elements
+- [ ] List elements (positive indexes)
+- [ ] List elements (negative indexes)
+- [ ] Prepend elements
+- [ ] Query list length
+- [ ] Remove an element
+- [ ] Blocking retrieval
+- [ ] Blocking retrieval with timeout
+</details>
+<details><summary>Streams</summary>
+- [ ] The TYPE command
+- [ ] Create a stream
+- [ ] Validating entry IDs
+- [ ] Partially auto-generated IDs
+- [ ] Fully auto-generated IDs
+- [ ] Query entries from stream
+- [ ] Query with -
+- [ ] Query with +
+- [ ] Query single stream using XREAD
+- [ ] Query multiple streams using XREAD
+- [ ] Blocking reads
+- [ ] BLocking reads without timeout
+- [ ] Blocking reads using $
+</details>
+<details><summary>Transactions</summary>
+- [ ] The INCR command (1/3)
+- [ ] The INCR command (2/3)
+- [ ] The INCR command (3/3)
+- [ ] The MULTI command
+- [ ] The EXEC command
+- [ ] Empty transaction
+- [ ] Queueing commands
+- [ ] Executing a transaction
+- [ ] The DISCARD command
+- [ ] Failures with transactions
+- [ ] Multiple transactions
+</details>
+<details><summary>Optimistic Locking</summary>
+- [ ] The WATCH command
+- [ ] WATCH inside transaction
+- [ ] Tracking key modifications
+- [ ] Watching multiple keys
+- [ ] Watching missing keys
+- [ ] The UNWATCH command
+- [ ] Unwatch on EXEC
+- [ ] Unwatch on DISCARD
+</details>
+<details><summary>Replication</summary>
+- [ ] Configure listening port
+- [ ] The INFO command
+- [ ] The INFO command on a replica
+- [ ] Initial replication ID and offset
+- [ ] Send handshake (1/3)
+- [ ] Send handshake (2/3)
+- [ ] Send handshake (3/3)
+- [ ] Receive handshake (1/2)
+- [ ] Receive handshake (2/2)
+- [ ] Empty RDB transfer
+- [ ] Single-replica propagation
+- [ ] Multi-replica propagation
+- [ ] Command processing
+- [ ] ACKs with no commands
+- [ ] ACKs with commands
+- [ ] WAIT with no replicas
+- [ ] WAIT with no commands
+- [ ] WAIT with multiple commands
+</details>
+<details><summary>RDB Persistence</summary>
+- [ ] RDB file config
+- [ ] Read a key
+- [ ] Read a string value
+- [ ] Read multiple keys
+- [ ] Read multiple string values
+- [ ] Read value with expiry
+</details>
+<details><summary>AOF Persistence</summary>
+- [ ] Default AOF options
+- [ ] AOF options from flags
+- [ ] Create append-only directory
+- [ ] Create append-only file
+- [ ] Create manifest file
+- [ ] Write a single command
+- [ ] Write multiple commands
+- [ ] Filter write commands
+- [ ] Replay a single command
+- [ ] Replay multiple commands
+</details>
+<details><summary>Pub/Sub</summary>
+- [ ] Subscribe to a channel
+- [ ] Subscribe to multiple channels
+- [ ] Enter subscribed mode
+- [ ] PING in subscribed mode
+- [ ] Publish a message
+- [ ] Deliver messages
+- [ ] Unsubscribe
+</details>
+<details><summary>Sorted Sets</summary>
+- [ ] Create a sorted set
+- [ ] Add members
+- [ ] Retrieve member rank
+- [ ] List sorted set members
+- [ ] ZRANGE with negative indexes
+- [ ] Count sorted set members
+- [ ] Retrieve member score
+- [ ] Remove a member
+</details>
+<details><summary>Geospatial Commands</summary>
+- [ ] Respond to GEOADD
+- [ ] Validate coordinates
+- [ ] Store a location
+- [ ] Calculate location score
+- [ ] Respond to GEOPOS
+- [ ] Decode coordinates
+- [ ] Calculate distance
+- [ ] Search within radius
+</details>
+<details><summary>Authentication</summary>
+- [ ] Respond to ACL WHOAMI
+- [ ] Respond to ACL GETUSER
+- [ ] The nopass flag
+- [ ] The passwords property
+- [ ] Setting default user password
+- [ ] The AUTH command
+- [ ] Enforce authentication
+- [ ] Authenticate using AUTH
+</details>
