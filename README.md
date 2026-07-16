@@ -10,7 +10,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [X] Respond to multiple PINGs
 - [X] Handle concurrent clients
 - [X] Implement the ECHO command
-- [ ] Implement the SET & GET commands
+- [X] Implement the SET & GET commands
 - [ ] Expiry
 </details>
 <details><summary>Lists</summary>
@@ -142,3 +142,6 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Enforce authentication
 - [ ] Authenticate using AUTH
 </details>
+
+## Notes
+- `advance_by(n)` still is experimental, therefore I have to abuse `next()` `n` times.
