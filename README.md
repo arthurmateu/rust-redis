@@ -9,7 +9,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [X] Respond to a PING
 - [X] Respond to multiple PINGs
 - [X] Handle concurrent clients
-- [ ] Implement the ECHO command
+- [X] Implement the ECHO command
 - [ ] Implement the SET & GET commands
 - [ ] Expiry
 </details>
