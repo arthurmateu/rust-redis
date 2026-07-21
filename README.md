@@ -11,7 +11,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [X] Handle concurrent clients
 - [X] Implement the ECHO command
 - [X] Implement the SET & GET commands
-- [ ] Expiry
+- [X] Expiry
 </details>
 <details><summary>Lists</summary>
 - [ ] Create a list
