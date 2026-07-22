@@ -98,22 +98,22 @@ pub fn rpush(
     buf_writer: &mut BufWriter<&TcpStream>,
     lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
     list_keys: &mut HashMap<String, Vec<String>>,
+    arg_cnt: i32,
 ) {
     let (_, list_key) = get_redis_element(lines);
-    let (_, element) = get_redis_element(lines);
-
-    let length = if list_keys.contains_key(&list_key) {
-        let mut value = list_keys.get(&list_key).unwrap().clone();
-        value.push(element);
-        let len = value.len();
-        list_keys.insert(list_key, value.to_vec());
-        len
+    let mut elements: Vec<String> = if list_keys.contains_key(&list_key) {
+        list_keys.get(&list_key).unwrap().to_vec()
     } else {
-        list_keys.insert(list_key, vec![element]);
-        1
+        Vec::new()
     };
+    for _ in 0..arg_cnt {
+        let (_, element) = get_redis_element(lines);
+        elements.push(element);
+    }
 
-    let response = format!(":{}\r\n", length).into_bytes();
+    list_keys.insert(list_key, elements.to_vec());
+
+    let response = format!(":{}\r\n", elements.len()).into_bytes();
 
     buf_writer.write(&response).unwrap();
     buf_writer.flush().unwrap();

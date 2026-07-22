@@ -16,7 +16,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 <details><summary>Lists</summary>
 - [X] Create a list
 - [X] Append an element
-- [ ] Append multiple elements
+- [X] Append multiple elements
 - [ ] List elements (positive indexes)
 - [ ] List elements (negative indexes)
 - [ ] Prepend elements
