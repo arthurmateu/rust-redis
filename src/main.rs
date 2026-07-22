@@ -29,6 +29,7 @@ fn resp_parser(stream: TcpStream) {
     let mut buf_writer = BufWriter::new(&stream);
     let mut lines = buf_reader.lines().into_iter().peekable();
     let mut memory: HashMap<String, commands::RedisVal> = HashMap::new();
+    let mut list_keys: HashMap<String, Vec<String>> = HashMap::new();
     let mut arg_cnt = 0;
 
     while let Some(line) = lines.next() {
@@ -48,7 +49,9 @@ fn resp_parser(stream: TcpStream) {
                 let optional = arg_cnt >= 5;
                 commands::set(&mut buf_writer, &mut lines, &mut memory, optional);
             } else if line.to_uppercase() == "GET" {
-                commands::get(&mut buf_writer, &mut lines, &memory)
+                commands::get(&mut buf_writer, &mut lines, &memory);
+            } else if line.to_uppercase() == "RPUSH" {
+                commands::rpush(&mut buf_writer, &mut lines, &mut list_keys);
             }
         }
     }

@@ -80,3 +80,30 @@ pub fn get(
         buf_writer.flush().unwrap();
     }
 }
+
+pub fn rpush(
+    buf_writer: &mut BufWriter<&TcpStream>,
+    lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
+    list_keys: &mut HashMap<String, Vec<String>>,
+) {
+    lines.next();
+    let list_key = lines.next().unwrap().unwrap();
+    lines.next();
+    let element = lines.next().unwrap().unwrap();
+
+    let length = if list_keys.contains_key(&list_key) {
+        let mut value = list_keys.get(&list_key).unwrap().clone();
+        value.push(element);
+        let len = value.len();
+        list_keys.insert(list_key, value.to_vec());
+        len
+    } else {
+        list_keys.insert(list_key, vec![element]);
+        1
+    };
+
+    let response = format!(":{}\r\n", length).into_bytes();
+
+    buf_writer.write(&response).unwrap();
+    buf_writer.flush().unwrap();
+}

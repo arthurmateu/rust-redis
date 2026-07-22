@@ -14,7 +14,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [X] Expiry
 </details>
 <details><summary>Lists</summary>
-- [ ] Create a list
+- [X] Create a list
 - [ ] Append an element
 - [ ] Append multiple elements
 - [ ] List elements (positive indexes)
