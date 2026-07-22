@@ -10,6 +10,24 @@ pub struct RedisVal {
     expiration: Option<Instant>,
 }
 
+fn get_redis_element(
+    lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
+) -> (i32, String) {
+    // NOTE: despite this operation being useless in non-PING functions, I've let this here.
+    let len = lines
+        .next()
+        .unwrap()
+        .unwrap()
+        .strip_prefix("$")
+        .unwrap()
+        .parse::<i32>()
+        .unwrap();
+
+    let element = lines.next().unwrap().unwrap();
+
+    (len, element)
+}
+
 pub fn ping(buf_writer: &mut BufWriter<&TcpStream>) {
     buf_writer.write(b"+PONG\r\n").unwrap();
     buf_writer.flush().unwrap();
@@ -19,9 +37,8 @@ pub fn echo(
     buf_writer: &mut BufWriter<&TcpStream>,
     lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
 ) {
-    lines.next();
-    let arg = lines.next().unwrap().unwrap();
-    let response = format!("${}\r\n{}\r\n", arg.len(), arg).into_bytes();
+    let (len, arg) = get_redis_element(lines);
+    let response = format!("${}\r\n{}\r\n", len, arg).into_bytes();
 
     buf_writer.write(&response).unwrap();
     buf_writer.flush().unwrap();
@@ -33,16 +50,13 @@ pub fn set(
     memory: &mut HashMap<String, RedisVal>,
     optional: bool,
 ) {
-    lines.next();
-    let key = lines.next().unwrap().unwrap();
-    lines.next();
-    let value = lines.next().unwrap().unwrap();
+    let (_, key) = get_redis_element(lines);
+    let (_, value) = get_redis_element(lines);
 
     let expiration = if optional {
-        lines.next(); // expiry arg length
-        lines.next(); // PX
-        lines.next(); // val length
-        let expiry = lines.next().unwrap().unwrap().parse::<u64>().unwrap();
+        let (_, _px) = get_redis_element(lines);
+        let (_, expiry) = get_redis_element(lines);
+        let expiry = expiry.parse::<u64>().unwrap();
         Some(Instant::now() + Duration::from_millis(expiry))
     } else {
         None
@@ -65,8 +79,7 @@ pub fn get(
     lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
     memory: &HashMap<String, RedisVal>,
 ) {
-    lines.next();
-    let key = lines.next().unwrap().unwrap();
+    let (_, key) = get_redis_element(lines);
 
     if let Some(value) = memory.get(&key)
         && (value.expiration.is_none() || value.expiration.is_some_and(|exp| exp > Instant::now()))
@@ -86,10 +99,8 @@ pub fn rpush(
     lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
     list_keys: &mut HashMap<String, Vec<String>>,
 ) {
-    lines.next();
-    let list_key = lines.next().unwrap().unwrap();
-    lines.next();
-    let element = lines.next().unwrap().unwrap();
+    let (_, list_key) = get_redis_element(lines);
+    let (_, element) = get_redis_element(lines);
 
     let length = if list_keys.contains_key(&list_key) {
         let mut value = list_keys.get(&list_key).unwrap().clone();

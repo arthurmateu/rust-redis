@@ -34,9 +34,6 @@ fn resp_parser(stream: TcpStream) {
 
     while let Some(line) = lines.next() {
         if let Ok(line) = line {
-            if line.starts_with("$") {
-                continue;
-            };
             if line.starts_with("*") {
                 arg_cnt = line.strip_prefix("*").unwrap().parse::<i32>().unwrap();
             }
@@ -46,7 +43,7 @@ fn resp_parser(stream: TcpStream) {
             } else if line.to_uppercase() == "ECHO" {
                 commands::echo(&mut buf_writer, &mut lines);
             } else if line.to_uppercase() == "SET" {
-                let optional = arg_cnt >= 5;
+                let optional = arg_cnt == 5;
                 commands::set(&mut buf_writer, &mut lines, &mut memory, optional);
             } else if line.to_uppercase() == "GET" {
                 commands::get(&mut buf_writer, &mut lines, &memory);
