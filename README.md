@@ -1,23 +1,27 @@
 # Rust DNS Server
+
 DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io/courses/redis/overview)
 
 ## To do
 
 ### Challenges
+
 <details><summary>Basics</summary>
-- [X] Bind to a port
-- [X] Respond to a PING
-- [X] Respond to multiple PINGs
-- [X] Handle concurrent clients
-- [X] Implement the ECHO command
-- [X] Implement the SET & GET commands
-- [X] Expiry
+
+- [x] Bind to a port
+- [x] Respond to a PING
+- [x] Respond to multiple PINGs
+- [x] Handle concurrent clients
+- [x] Implement the ECHO command
+- [x] Implement the SET & GET commands
+- [x] Expiry
 </details>
 <details><summary>Lists</summary>
-- [X] Create a list
-- [X] Append an element
-- [X] Append multiple elements
-- [ ] List elements (positive indexes)
+
+- [x] Create a list
+- [x] Append an element
+- [x] Append multiple elements
+- [x] List elements (positive indexes)
 - [ ] List elements (negative indexes)
 - [ ] Prepend elements
 - [ ] Query list length
@@ -26,6 +30,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Blocking retrieval with timeout
 </details>
 <details><summary>Streams</summary>
+
 - [ ] The TYPE command
 - [ ] Create a stream
 - [ ] Validating entry IDs
@@ -41,6 +46,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Blocking reads using $
 </details>
 <details><summary>Transactions</summary>
+
 - [ ] The INCR command (1/3)
 - [ ] The INCR command (2/3)
 - [ ] The INCR command (3/3)
@@ -54,6 +60,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Multiple transactions
 </details>
 <details><summary>Optimistic Locking</summary>
+
 - [ ] The WATCH command
 - [ ] WATCH inside transaction
 - [ ] Tracking key modifications
@@ -64,6 +71,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Unwatch on DISCARD
 </details>
 <details><summary>Replication</summary>
+
 - [ ] Configure listening port
 - [ ] The INFO command
 - [ ] The INFO command on a replica
@@ -84,6 +92,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] WAIT with multiple commands
 </details>
 <details><summary>RDB Persistence</summary>
+
 - [ ] RDB file config
 - [ ] Read a key
 - [ ] Read a string value
@@ -92,6 +101,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Read value with expiry
 </details>
 <details><summary>AOF Persistence</summary>
+
 - [ ] Default AOF options
 - [ ] AOF options from flags
 - [ ] Create append-only directory
@@ -104,6 +114,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Replay multiple commands
 </details>
 <details><summary>Pub/Sub</summary>
+
 - [ ] Subscribe to a channel
 - [ ] Subscribe to multiple channels
 - [ ] Enter subscribed mode
@@ -113,6 +124,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Unsubscribe
 </details>
 <details><summary>Sorted Sets</summary>
+
 - [ ] Create a sorted set
 - [ ] Add members
 - [ ] Retrieve member rank
@@ -123,6 +135,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Remove a member
 </details>
 <details><summary>Geospatial Commands</summary>
+
 - [ ] Respond to GEOADD
 - [ ] Validate coordinates
 - [ ] Store a location
@@ -133,6 +146,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [ ] Search within radius
 </details>
 <details><summary>Authentication</summary>
+
 - [ ] Respond to ACL WHOAMI
 - [ ] Respond to ACL GETUSER
 - [ ] The nopass flag
@@ -144,4 +158,5 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 </details>
 
 ## Notes
+
 - `advance_by(n)` still is experimental, therefore I have to abuse `next()` `n` times.

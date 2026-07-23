@@ -1,8 +1,5 @@
 use std::{
-    collections::HashMap,
-    io::{BufReader, BufWriter, prelude::*},
-    net::TcpStream,
-    time::{Duration, Instant},
+    collections::HashMap, io::{BufReader, BufWriter, prelude::*}, net::TcpStream, time::{Duration, Instant}, cmp
 };
 
 pub struct RedisVal {
@@ -117,4 +114,35 @@ pub fn rpush(
 
     buf_writer.write(&response).unwrap();
     buf_writer.flush().unwrap();
+}
+
+pub fn lrange(
+    buf_writer: &mut BufWriter<&TcpStream>,
+    lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
+    list_keys: &mut HashMap<String, Vec<String>>,
+) {
+    let (_, list_key) = get_redis_element(lines);
+    let (_, start) = get_redis_element(lines);
+    let (_, end) = get_redis_element(lines);
+    let start = start.parse::<usize>().unwrap();
+    let mut end = end.parse::<usize>().unwrap();
+
+    if list_keys.contains_key(&list_key) && start < list_keys.get(&list_key).unwrap().len() && start <= end+1 {
+        let mut elements = list_keys.get(&list_key).unwrap().iter().skip(start);
+        end = cmp::min(end, list_keys.get(&list_key).unwrap().len()-1);
+        let response = format!("*{}\r\n", end-start+1).into_bytes();
+        
+        buf_writer.write(&response).unwrap();
+        buf_writer.flush().unwrap();
+        for _ in start..=end {
+            let element = elements.next().unwrap();
+            let response = format!("${}\r\n{}\r\n", element.len(), element).into_bytes();
+
+            buf_writer.write(&response).unwrap();
+            buf_writer.flush().unwrap();
+        }
+    } else {
+        buf_writer.write(b"*0\r\n").unwrap();
+        buf_writer.flush().unwrap();
+    }
 }

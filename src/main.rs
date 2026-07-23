@@ -50,6 +50,8 @@ fn resp_parser(stream: TcpStream) {
             } else if line.to_uppercase() == "RPUSH" {
                 arg_cnt -= 2; // removes command itself and list name
                 commands::rpush(&mut buf_writer, &mut lines, &mut list_keys, arg_cnt);
+            } else if line.to_uppercase() == "LRANGE" {
+                commands::lrange(&mut buf_writer, &mut lines, &mut list_keys);
             }
         }
     }
