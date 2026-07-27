@@ -22,7 +22,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [x] Append an element
 - [x] Append multiple elements
 - [x] List elements (positive indexes)
-- [ ] List elements (negative indexes)
+- [x] List elements (negative indexes)
 - [ ] Prepend elements
 - [ ] Query list length
 - [ ] Remove an element

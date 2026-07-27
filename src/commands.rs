@@ -1,5 +1,9 @@
 use std::{
-    collections::HashMap, io::{BufReader, BufWriter, prelude::*}, net::TcpStream, time::{Duration, Instant}, cmp
+    cmp,
+    collections::HashMap,
+    io::{BufReader, BufWriter, prelude::*},
+    net::TcpStream,
+    time::{Duration, Instant},
 };
 
 pub struct RedisVal {
@@ -10,7 +14,6 @@ pub struct RedisVal {
 fn get_redis_element(
     lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
 ) -> (i32, String) {
-    // NOTE: despite this operation being useless in non-PING functions, I've let this here.
     let len = lines
         .next()
         .unwrap()
@@ -124,24 +127,43 @@ pub fn lrange(
     let (_, list_key) = get_redis_element(lines);
     let (_, start) = get_redis_element(lines);
     let (_, end) = get_redis_element(lines);
-    let start = start.parse::<usize>().unwrap();
-    let mut end = end.parse::<usize>().unwrap();
+    let mut start = start.parse::<i8>().unwrap();
+    let mut end = end.parse::<i8>().unwrap();
+    let mut valid = true;
 
-    if list_keys.contains_key(&list_key) && start < list_keys.get(&list_key).unwrap().len() && start <= end+1 {
-        let mut elements = list_keys.get(&list_key).unwrap().iter().skip(start);
-        end = cmp::min(end, list_keys.get(&list_key).unwrap().len()-1);
-        let response = format!("*{}\r\n", end-start+1).into_bytes();
-        
-        buf_writer.write(&response).unwrap();
-        buf_writer.flush().unwrap();
-        for _ in start..=end {
-            let element = elements.next().unwrap();
-            let response = format!("${}\r\n{}\r\n", element.len(), element).into_bytes();
+    if list_keys.contains_key(&list_key) {
+        let list_key_len = list_keys.get(&list_key).unwrap().len() as i8;
 
-            buf_writer.write(&response).unwrap();
-            buf_writer.flush().unwrap();
+        if start < 0 {
+            start += list_key_len
         }
-    } else {
+        if end < 0 {
+            end += list_key_len
+        }
+
+        if start < list_key_len && start <= end + 1 {
+            start = cmp::max(start, 0);
+            let mut elements = list_keys
+                .get(&list_key)
+                .unwrap()
+                .iter()
+                .skip(start as usize);
+            end = cmp::min(end, list_key_len - 1);
+            let element_count = format!("*{}\r\n", end - start + 1).into_bytes();
+
+            buf_writer.write(&element_count).unwrap();
+            buf_writer.flush().unwrap();
+            for _ in start..=end {
+                let element = elements.next().unwrap();
+                let response = format!("${}\r\n{}\r\n", element.len(), element).into_bytes();
+
+                buf_writer.write(&response).unwrap();
+                buf_writer.flush().unwrap();
+            }
+            valid = false;
+        }
+    }
+    if valid {
         buf_writer.write(b"*0\r\n").unwrap();
         buf_writer.flush().unwrap();
     }
