@@ -52,6 +52,9 @@ fn resp_parser(stream: TcpStream) {
                 commands::rpush(&mut buf_writer, &mut lines, &mut list_keys, arg_cnt);
             } else if line.to_uppercase() == "LRANGE" {
                 commands::lrange(&mut buf_writer, &mut lines, &mut list_keys);
+            } else if line.to_uppercase() == "LPUSH" {
+                arg_cnt -= 2;
+                commands::lpush(&mut buf_writer, &mut lines, &mut list_keys, arg_cnt);
             }
         }
     }
