@@ -195,3 +195,21 @@ pub fn lpush(
     buf_writer.write(&response).unwrap();
     buf_writer.flush().unwrap();
 }
+
+pub fn llen(
+    buf_writer: &mut BufWriter<&TcpStream>,
+    lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
+    list_keys: &mut HashMap<String, Vec<String>>,
+) {
+    let (_, list_key) = get_redis_element(lines);
+    let length = if list_keys.contains_key(&list_key) {
+        list_keys.get(&list_key).unwrap().len()
+    } else {
+        0
+    };
+
+    let response = format!(":{}\r\n", length).into_bytes();
+
+    buf_writer.write(&response).unwrap();
+    buf_writer.flush().unwrap();
+}

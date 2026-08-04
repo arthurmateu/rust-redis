@@ -24,7 +24,7 @@ DNS Server project based off [Codecraft's challenge](https://app.codecrafters.io
 - [x] List elements (positive indexes)
 - [x] List elements (negative indexes)
 - [x] Prepend elements
-- [ ] Query list length
+- [x] Query list length
 - [ ] Remove an element
 - [ ] Blocking retrieval
 - [ ] Blocking retrieval with timeout

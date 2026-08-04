@@ -55,6 +55,8 @@ fn resp_parser(stream: TcpStream) {
             } else if line.to_uppercase() == "LPUSH" {
                 arg_cnt -= 2;
                 commands::lpush(&mut buf_writer, &mut lines, &mut list_keys, arg_cnt);
+            } else if line.to_uppercase() == "LLEN" {
+                commands::llen(&mut buf_writer, &mut lines, &mut list_keys);
             }
         }
     }
