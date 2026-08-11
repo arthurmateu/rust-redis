@@ -57,6 +57,8 @@ fn resp_parser(stream: TcpStream) {
                 commands::lpush(&mut buf_writer, &mut lines, &mut list_keys, arg_cnt);
             } else if line.to_uppercase() == "LLEN" {
                 commands::llen(&mut buf_writer, &mut lines, &mut list_keys);
+            } else if line.to_uppercase() == "LPOP" {
+                commands::lpop(&mut buf_writer, &mut lines, &mut list_keys);
             }
         }
     }

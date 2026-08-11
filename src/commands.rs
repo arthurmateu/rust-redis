@@ -213,3 +213,27 @@ pub fn llen(
     buf_writer.write(&response).unwrap();
     buf_writer.flush().unwrap();
 }
+
+pub fn lpop(
+    buf_writer: &mut BufWriter<&TcpStream>,
+    lines: &mut std::iter::Peekable<std::io::Lines<BufReader<&TcpStream>>>,
+    list_keys: &mut HashMap<String, Vec<String>>,
+) {
+    let (_, list_key) = get_redis_element(lines);
+
+    if list_keys.contains_key(&list_key) && list_keys.get(&list_key).unwrap().first().is_some() {
+        let elements = list_keys.get(&list_key).unwrap();
+        let element = &elements[0].clone();
+        let elements: &Vec<String> = &elements[1..].iter().map(|x| x.to_string()).collect();
+
+        list_keys.insert(list_key, elements.to_vec());
+
+        let response = format!("${}\r\n{}\r\n", element.len(), element).into_bytes();
+
+        buf_writer.write(&response).unwrap();
+        buf_writer.flush().unwrap();
+    } else {
+        buf_writer.write(b"*0\r\n").unwrap();
+        buf_writer.flush().unwrap();
+    };
+}
